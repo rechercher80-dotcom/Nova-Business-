@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Business — Visuels PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E8B84B;
+    --gold-light: #F5D07A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --darker: #0D0D0D;
+    --white: #FFFFFF;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,184,75,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 32px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(232,184,75,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(232,184,75,0.05) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,184,75,0.3), transparent);
+    top: 30%;
+    animation: scanline 4s ease-in-out infinite;
+  }
+
+  @keyframes scanline {
+    0%, 100% { opacity: 0; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(60px); }
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(232,184,75,0.4);
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(4rem, 14vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  .hero-title span { color: var(--gold); }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .hero-actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.9s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(232,184,75,0.2);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(232,184,75,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 64px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.9s ease 0.4s both;
+  }
+
+  .stat { border-left: 2px solid var(--gold); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    padding: 100px 32px;
+    background: var(--darker);
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: 3px;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--dark);
+    padding: 36px 28px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,184,75,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    border-bottom-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  /* ─── PRICING ─── */
+  #pricing {
+    padding: 100px 32px;
+    background: var(--black);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+    max-width: 960px;
+  }
+
+  .pricing-card {
+    border: 1px solid rgba(232,184,75,0.15);
+    padding: 40px 32px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .pricing-card:hover {
+    border-color: rgba(232,184,75,0.5);
+    transform: translateY(-6px);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, rgba(232,184,75,0.06) 0%, transparent 70%);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+  }
+
+  .plan-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .plan-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .plan-currency {
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .plan-desc {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-bottom: 28px;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .plan-features li {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.7);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plan-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    padding: 100px 32px;
+    background: var(--darker);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .testimonial-card {
+    background: var(--dark);
+    padding: 32px 28px;
+    border-left: 3px solid var(--gold);
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .testimonial-card:hover { transform: translateY(-4px); }
+
+  .quote-mark {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 5rem;
+    color: rgba(232,184,75,0.15);
+    line-height: 0.5;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .testimonial-text {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #B8860B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+  .author-role {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  /* ─── CTA BANNER ─── */
+  #cta {
+    padding: 80px 32px;
+    background: var(--gold);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: 'NOVA';
+    position: absolute;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20rem;
+    color: rgba(0,0,0,0.06);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--black);
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+
+  .cta-sub {
+    font-size: 0.9rem;
+    color: rgba(0,0,0,0.65);
+    margin-bottom: 36px;
+    font-weight: 500;
+  }
+
+  .btn-dark {
+    background: var(--black);
+    color: var(--gold);
+    padding: 16px 40px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 40px 32px;
+    border-top: 1px solid rgba(232,184,75,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    #hero, #services, #pricing, #testimonials, #cta { padding-left: 20px; padding-right: 20px; }
+    .hero-stats { gap: 28px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nova Business</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+  </ul>
+  <a href="https://novabusiness7.netlify.app" target="_blank" class="nav-cta">Commander</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-tag">✦ Service Pro Digital ✦</div>
+
+  <h1 class="hero-title">
+    Booste<br>ton <span>Business</span><br>avec des<br>visuels PRO
+  </h1>
+
+  <p class="hero-sub">
+    Photos, vidéos, design, rédaction — tout ce qu'il te faut pour dominer ton marché. Résultats garantis. Livraison rapide.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-primary">Voir les tarifs</a>
+    <a href="#services" class="btn-outline">Nos services</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3K</div>
+      <div class="stat-label">À partir de FCFA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24H</div>
+      <div class="stat-label">Livraison rapide</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Résultats garantis</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label reveal">Ce qu'on fait</p>
+  <h2 class="section-title reveal">Nos <span style="color:var(--gold)">Services</span></h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">📸</div>
+      <div class="service-name">Photos & Vidéos</div>
+      <div class="service-desc">Contenus visuels de haute qualité pour ton business, tes réseaux et tes publicités.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Création d'Affiches</div>
+      <div class="service-desc">Affiches professionnelles, flyers, banners — des designs qui captent l'attention.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📱</div>
+      <div class="service-name">Réseaux Sociaux</div>
+      <div class="service-desc">Gestion de contenu, posts, stories — une présence en ligne qui convertit.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">✍️</div>
+      <div class="service-name">Rédaction Pro</div>
+      <div class="service-desc">Textes persuasifs, descriptions produits, scripts — des mots qui vendent.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📄</div>
+      <div class="service-name">Documents</div>
+      <div class="service-desc">CV, contrats, présentations, rapports — des documents professionnels soignés.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Automatisation</div>
+      <div class="service-desc">Systèmes automatisés pour gagner du temps et scaler ton business facilement.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <div class="service-name">Stratégie Business</div>
+      <div class="service-desc">Analyse, plan d'action, conseils personnalisés pour faire croître ton activité.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🚀</div>
+      <div class="service-name">Pack Lancement</div>
+      <div class="service-desc">Tout ce qu'il faut pour lancer ou relancer ton business en un seul pack complet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="section-label reveal">Investis dans ta réussite</p>
+  <h2 class="section-title reveal">Nos <span style="color:var(--gold)">Tarifs</span></h2>
+
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">3 000 <span class="plan-currency">FCFA</span></div>
+      <div class="plan-desc">Idéal pour commencer avec un visuel impactant</div>
+      <ul class="plan-features">
+        <li>1 affiche ou design</li>
+        <li>Livraison en 24h</li>
+        <li>1 révision incluse</li>
+        <li>Fichier HD fourni</li>
+      </ul>
+      <a href="https://novabusiness7.netlify.app" target="_blank" class="btn-outline" style="width:100%;text-align:center;">Commander</a>
+    </div>
+
+    <div class="pricing-card featured reveal">
+      <div class="featured-badge">⭐ Populaire</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">10 000 <span class="plan-currency">FCFA</span></div>
+      <div class="plan-desc">Le choix des entrepreneurs qui veulent des résultats rapides</div>
+      <ul class="plan-features">
+        <li>5 visuels au choix</li>
+        <li>Réseaux sociaux inclus</li>
+        <li>Rédaction de textes</li>
+        <li>Livraison express 12h</li>
+        <li>Révisions illimitées</li>
+      </ul>
+      <a href="https://novabusiness7.netlify.app" target="_blank" class="btn-primary" style="width:100%;text-align:center;">Commander</a>
+    </div>
+
+    <div class="pricing-card reveal">
+      <div class="plan-name">Business</div>
+      <div class="plan-price">25 000 <span class="plan-currency">FCFA</span></div>
+      <div class="plan-desc">Pack complet pour dominer ton marché</div>
+      <ul class="plan-features">
+        <li>Tout le pack Pro</li>
+        <li>Stratégie business</li>
+        <li>Automatisation</li>
+        <li>Documents professionnels</li>
+        <li>Suivi 30 jours</li>
+      </ul>
+      <a href="https://novabusiness7.netlify.app" target="_blank" class="btn-outline" style="width:100%;text-align:center;">Commander</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-label reveal">Ils nous font confiance</p>
+  <h2 class="section-title reveal">Ce qu'ils <span style="color:var(--gold)">disent</span></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Nova Business a transformé mon image en ligne. Mon affiche a été livrée en moins de 24h et le résultat était au-delà de mes attentes. Je recommande à 100% !</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AM</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="author-name">Awa M.</div>
+          <div class="author-role">Vendeuse en ligne</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Sérieux et professionnel ! Mes ventes ont augmenté après la création de mes visuels. Le pack Pro vaut vraiment chaque franc. Merci Nova Business !</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">KD</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="author-name">Kofi D.</div>
+          <div class="author-role">Entrepreneur digital</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">J'ai commandé le pack lancement et en une semaine ma boutique était complète avec tous les visuels. Prix imbattable pour une qualité pareille !</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FB</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="author-name">Fatou B.</div>
+          <div class="author-role">Créatrice de mode</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="cta-title">Prêt à booster<br>ton business ?</h2>
+  <p class="cta-sub">Commande maintenant et reçois ton visuel PRO rapidement</p>
+  <a href="https://novabusiness7.netlify.app" target="_blank" class="btn-dark">Commande maintenant ✦</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Nova Business</div>
+  <div class="footer-copy">© 2025 Nova Business — Tous droits réservés</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
